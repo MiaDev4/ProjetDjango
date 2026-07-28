@@ -10,7 +10,7 @@ class Etudiant(models.Model):
     email = models.EmailField(null=True)
     adresse = models.CharField(max_length=250)
     telephone = models.IntegerField(null=True)
-    # image_profil = models.ImageField(null=True,default="")
-    
+    filiere = models.CharField(max_length=150)
+    image_profil = models.ImageField(upload_to="profils/",null=True,blank=True)   
     def __str__(self):
         return f"{self.prenom} {self.nom}"

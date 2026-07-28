@@ -26,7 +26,9 @@ urlpatterns = [
     path('login/',views.authentification),
     path('logout/',views.deconnexion),
     path('liste_etudiant/',views.listeEtudiant),
-    path('user_profil/',views.user_profile) 
+    path('user_profil/',views.user_profile) ,
+    path('modifier_profil/<int:id>/', views.modifier_profil),
+    path('supprimer_compte/<int:id>/', views.supprimer_compte)
 ]
 
 #Requête ainsi céée : localhost:8000/school_management/myEndPoint

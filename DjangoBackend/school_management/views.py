@@ -63,17 +63,81 @@ def listeEtudiant(request):
     liste_serializer = Etudiant_serializer(liste,many=True)
     return Response(liste_serializer.data)
 
-@api_view(['PUT'])
+@api_view(['GET', 'PUT'])
 def user_profile(request):
-    utilsateur = request.user
-    serializer= Etudiant_serializer(utilsateur, data = request.data)
+    try:
+        etudiant = Etudiant.objects.get(utilisateur=request.user)
+    except Etudiant.DoesNotExist:
+        return Response(
+            {"message": "Profil introuvable"},
+            status=status.HTTP_404_NOT_FOUND
+        )
+
+    if request.method == "GET":
+        serializer = Etudiant_serializer(etudiant)
+        return Response(serializer.data)
+
+    serializer = Etudiant_serializer(
+        etudiant,
+        data=request.data,
+        partial=True
+    )
+
     if serializer.is_valid():
         serializer.save()
         return Response(serializer.data)
+
+    return Response(serializer.errors,
+                    status=status.HTTP_400_BAD_REQUEST)
     
     # if request.method == 'GET':
     #     serializer = Etudiant_serializer(utilsateur)
     #     return Response(serializer.data)
+    
+@api_view(['PUT'])
+def modifier_profil(request, id):
+
+    try:
+        etudiant = Etudiant.objects.get(id=id)
+    except Etudiant.DoesNotExist:
+        return Response(
+            {"message": "Etudiant introuvable"},
+            status=status.HTTP_404_NOT_FOUND
+        )
+
+    serializer = Etudiant_serializer(
+        etudiant,
+        data=request.data,
+        partial=True
+    )
+
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data)
+
+    return Response(serializer.errors,
+                    status=status.HTTP_400_BAD_REQUEST)  
+
+
+from django.contrib.auth.models import User
+
+@api_view(['DELETE'])
+def supprimer_compte(request, id):
+
+    try:
+        user = User.objects.get(id=id)
+    except User.DoesNotExist:
+        return Response(
+            {"message":"Utilisateur introuvable"},
+            status=status.HTTP_404_NOT_FOUND
+        )
+
+    user.delete()
+
+    return Response(
+        {"message":"Compte supprimé avec succès"},
+        status=status.HTTP_200_OK
+    )      
         
     
        

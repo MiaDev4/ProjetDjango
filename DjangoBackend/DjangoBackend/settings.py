@@ -77,7 +77,7 @@ WSGI_APPLICATION = 'DjangoBackend.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'school_management',
+        'NAME': 'school_management_backup',
         'USER': 'postgres',
         'PASSWORD': '@MA@04',
         'HOST': 'localhost',  # Or the IP address of your database server
